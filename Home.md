@@ -46,7 +46,52 @@ Func is a delegate (pointer) to a method, that takes zero, one or more input par
 Fetch - Download latest to the intermediate local directory.
 Pull - Download latest and merge into the solution source. (Bring local branch up-to-date)
 
+## 6 Using lock statement
+Allow only one thread to be executed at any point of time. This can prevent race condition issue.
 
+## 7 Difference between return and yield
+The only difference between yield and return is whenever yield statement is encountered in a function, the execution of function is suspended and a value is send back to the caller but because of yield whenever the function is called again, the execution of function begin where it left off previously. When resumed, the function continues execution immediately after the last yield run. Thus yield allows a function to produce a series of values over time. The only requirement for yield return statement is that the function containing yield should return an IEnumerable and no matter from where that function is called it should be called from an iteration block i.e foreach statement.
 
+`static void Main(string[] args)
+        {
+            Console.WriteLine(SimpleReturn());
+            Console.WriteLine(SimpleReturn());
+            Console.WriteLine(SimpleReturn());
 
+            YieldReturn().ToList().ForEach(Console.WriteLine);
 
+            Console.ReadKey();
+        }
+
+        static int SimpleReturn()
+        {
+            return 1;
+            return 2;
+            return 3;
+        }
+
+        static IEnumerable<int> YieldReturn()
+        {
+            Console.WriteLine("Step 1");
+            yield return 1;
+
+            Console.WriteLine("Step 2");
+            yield return 2;
+
+            Console.WriteLine("Step 3");
+            yield return 3;
+
+            Console.WriteLine("Step 4");
+        }`
+
+Output
+1
+1
+1
+Step 1
+Step 2
+Step 3
+Step 4
+1
+2
+3
